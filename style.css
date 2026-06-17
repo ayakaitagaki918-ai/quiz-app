@@ -1,0 +1,259 @@
+/* 全体のリセットと基本設定 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: #1a73e8;
+  --color-primary-dark: #1558c0;
+  --color-correct: #34c759;
+  --color-correct-light: #e6f9ed;
+  --color-wrong: #ff3b30;
+  --color-wrong-light: #ffeeed;
+  --color-bg: #f0f4ff;
+  --color-card: #ffffff;
+  --color-text: #1c1c1e;
+  --color-text-sub: #6e6e73;
+  --color-border: #d1d5db;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* コンテナ */
+.container {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* 画面の切り替え */
+.screen {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 36px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- スタート画面 ---- */
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.app-description {
+  font-size: 1rem;
+  color: var(--color-text-sub);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+/* ---- 共通ボタン ---- */
+.btn {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ---- クイズ画面 ---- */
+.progress-area {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* 問題カード */
+.question-card {
+  text-align: left;
+}
+
+.question-text {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* 選択肢 */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 14px 18px;
+  background-color: #f8f9fc;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background-color: #eef3ff;
+}
+
+/* 正解・不正解のスタイル */
+.choice-btn.correct {
+  border-color: var(--color-correct);
+  background-color: var(--color-correct-light);
+  color: #1a6e30;
+  font-weight: 600;
+}
+
+.choice-btn.wrong {
+  border-color: var(--color-wrong);
+  background-color: var(--color-wrong-light);
+  color: #9b1c1c;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+/* フィードバック */
+.feedback {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.feedback.is-correct {
+  background-color: var(--color-correct-light);
+  border: 1px solid var(--color-correct);
+}
+
+.feedback.is-wrong {
+  background-color: var(--color-wrong-light);
+  border: 1px solid var(--color-wrong);
+}
+
+.feedback-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.feedback.is-correct .feedback-text { color: #1a6e30; }
+.feedback.is-wrong  .feedback-text { color: #9b1c1c; }
+
+.explanation-text {
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ---- 結果画面 ---- */
+.result-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.score-display {
+  margin: 8px 0 20px;
+}
+
+.score-num {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 1.2rem;
+  color: var(--color-text-sub);
+  margin-left: 4px;
+}
+
+.result-message {
+  font-size: 1rem;
+  color: var(--color-text-sub);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 480px) {
+  .screen {
+    padding: 28px 20px;
+  }
+  .app-title {
+    font-size: 1.6rem;
+  }
+  .score-num {
+    font-size: 4rem;
+  }
+}
